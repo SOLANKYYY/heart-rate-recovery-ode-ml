@@ -1,4 +1,4 @@
-# Health predictive analytics · Pulse Lab
+# Heart Rate Recovery with ODEs
 
 Explore a two-phase heart-rate simulation and a logistic regression classifier trained on synthetic records. The public web interface lets you change the simulation settings and inspect individual classifier decisions. The Python script and notebook contain the original coursework.
 
