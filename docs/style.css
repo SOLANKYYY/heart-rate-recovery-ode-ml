@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light;
+  --page: #f4f6f3;
+  --ink: #122a32;
+  --soft: #47616a;
+  --line: #cbd8d4;
+  --sea: #0a6862;
+  --deep: #11283a;
+  --coral: #ffa37b;
+  --mint: #78e4cc;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+* {box-sizing: border-box}
+body {margin: 0; line-height: 1.5}
+button, input, select {font: inherit}
+a {color: var(--sea); text-underline-offset: .2em}
+button, select, summary, input[type=range] {cursor: pointer}
+:focus-visible {outline: 3px solid #28847d; outline-offset: 3px}
+[hidden] {display: none !important}
+.skip {position: absolute; left: .75rem; top: -6rem; background: white; padding: .65rem; z-index: 2}
+.skip:focus {top: .5rem}
+.mast {background: #fbfcfa; border-bottom: 1px solid var(--line)}
+.bar, main, footer {width: min(75rem, 92%); margin-inline: auto}
+.bar {min-height: 4.8rem; display: flex; align-items: center; gap: 2.5rem}
+.brand, .git, nav a {text-decoration: none}
+.brand {display: inline-flex; align-items: center; gap: .65rem; color: var(--ink); font-weight: 780; font-size: 1.4rem; letter-spacing: -.055em; white-space: nowrap}
+.brand-period {margin-left: -.6rem; color: var(--sea)}
+.mark {display: grid; place-items: center; background: var(--ink); color: var(--mint); width: 2.2rem; height: 2.2rem; border-radius: .55rem}
+.mark svg {width: 1.65rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round}
+nav {display: flex; align-self: stretch; gap: 1.45rem}
+nav a {display: grid; align-items: center; border-block: 3px solid transparent; color: var(--soft); font-size: .93rem; font-weight: 600}
+nav a[aria-current=page] {border-bottom-color: var(--sea); color: var(--sea)}
+.git {margin-left: auto; border: 1px solid #b9ccc5; border-radius: 1.5rem; padding: .38rem .95rem; font-weight: 650; font-size: .93rem}
+.git:hover, .pager button:hover, .presets button:hover {background: #e3eee8}
+main {min-height: calc(100vh - 12rem); padding: clamp(1.9rem,4.5vw,3.7rem) 0 3rem}
+.intro {margin-bottom: 1.7rem}
+h1, h2, p {margin-top: 0}
+h1 {font-size: clamp(2.55rem,5.5vw,4.7rem); letter-spacing: -.075em; line-height: 1.03; margin-bottom: .65rem; font-weight: 670}
+h1 em {font-family: "Instrument Serif", Georgia, serif; font-weight: 500; color: #276761; letter-spacing: -.07em}
+.intro p {font-size: clamp(1rem,1.6vw,1.14rem); color: var(--soft); max-width: 52rem; margin-bottom: 0}
+h2 {font-size: 1.3rem; letter-spacing: -.04em; line-height: 1.2; margin: 0}
+.workbench {display: grid; grid-template-columns: minmax(0,1.95fr) minmax(18rem,1fr); gap: 1.1rem; align-items: stretch}
+.panel, .scope {border-radius: 1.05rem; min-width: 0; overflow: hidden}
+.panel {background: #fcfdfa; border: 1px solid var(--line)}
+.scope {background: linear-gradient(135deg,#16344a,#101e32 84%); color: #edf6f7; border: 1px solid #1e3a4b; display: flex; flex-direction: column}
+.scope-head, .panel-head {display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .7rem}
+.scope-head {padding: 1.55rem 1.65rem .4rem}
+.legend {display: flex; gap: .9rem; font-size: .88rem; color: #e1ebec}
+.legend span::before {content: ""; display: inline-block; width: .75rem; height: 3px; border-radius: 2px; background: var(--coral); vertical-align: middle; margin-right: .4rem}
+.legend span+span::before {background: var(--mint)}
+.plot {width: 100%; min-height: 14rem; flex: 1; display: grid; align-items: center}
+.plot svg {display: block; width: 100%; height: 17rem}
+.plot text {font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; fill: #c9dadd}
+.readouts {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; padding: 1.1rem 1.45rem 1.35rem; border-top: 1px solid #45606e}
+.readouts>div+div {border-left: 1px solid #45606e; padding-left: clamp(.55rem,1.4vw,1.4rem)}
+.readouts span, .comparison span {display: block; color: #c6d7de; font-size: .875rem}
+.readouts strong {font-size: clamp(1.65rem,3vw,2.35rem); font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.06em; color: var(--mint); line-height: 1.25}
+.readouts>div:first-child strong {color: var(--coral)}
+.readouts small {color: #d4e0e2; margin-left: .3rem; font-size: .82rem}
+.controls, .case-panel, .article {padding: clamp(1.1rem,2.2vw,1.6rem)}
+.text-btn {background: none; border: 0; padding: .4rem; text-decoration: underline; color: var(--sea); font-size: .9rem; font-weight: 600}
+.presets {display: flex; gap: .3rem; margin: 1.1rem 0 1.2rem; background: #e9efea; padding: .22rem; border-radius: .65rem}
+.presets button {flex: 1; padding: .38rem .1rem; border: 0; background: transparent; color: var(--soft); border-radius: .45rem; font-size: .9rem}
+.presets button[aria-pressed=true] {background: var(--sea); color: white; font-weight: 650}
+.slider {display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .24rem; font-weight: 620; font-size: .92rem; margin-top: .8rem}
+output {font-variant-numeric: tabular-nums; font-weight: 550; color: var(--sea)}
+input[type=range] {width: 100%; height: 1.4rem; margin: 0; grid-column: 1/-1; accent-color: #18746c}
+.tip, .footnote, .article p {color: var(--soft)}
+.tip {font-size: .88rem; margin: 1rem 0 0; border-top: 1px solid var(--line); padding-top: .8rem}
+.sheet {margin-top: 1rem; padding: .85rem 1.3rem}
+summary {font-weight: 650; color: var(--sea); padding: .2rem 0}
+.tablewrap {overflow-x: auto}
+table {border-collapse: collapse; width: 100%; text-align: left; font-size: .92rem; font-variant-numeric: tabular-nums}
+th, td {padding: .52rem .65rem; border-bottom: 1px solid var(--line)}
+th {color: #36575a}
+.sheet table, .evaluation table {margin-top: .7rem}
+.class-grid {grid-template-columns: 1.04fr 1fr}
+.record-id {color: var(--sea); font: 600 .88rem ui-monospace,monospace}
+.selects {display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1.2rem 0}
+.selects label {font-size: .9rem; font-weight: 600}
+select {display: block; margin-top: .25rem; min-height: 2.6rem; width: 100%; border: 1px solid #acbfba; border-radius: .5rem; background: #fff; color: var(--ink); padding-inline: .4rem}
+.values {margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.1rem}
+.values div {padding: .65rem 0; border-top: 1px solid var(--line)}
+dt {font-size: .87rem; color: var(--soft)}
+dd {margin: 0; font-size: 1.12rem; font-weight: 650}
+.pager {display: flex; align-items: center; justify-content: space-between; margin-top: .75rem; gap: .55rem}
+.pager button {background: transparent; color: var(--sea); border: 1px solid var(--line); padding: .38rem .7rem; border-radius: .5rem}
+.pager button:disabled {opacity: .45; cursor: default}
+.pager span {font-size: .85rem; color: var(--soft); font-variant-numeric: tabular-nums}
+.score-panel {padding: 1.55rem}
+.score-panel .scope-head {padding: 0 0 1rem}
+.score-line {display: flex; justify-content: space-between; font-size: .95rem; margin-top: .7rem}
+.score-track {background: #344a5c; height: .51rem; border-radius: 1rem; margin: .35rem 0 .7rem; overflow: hidden}
+.score-fill {background: #a0accd; height: 100%; border-radius: inherit}
+.winning {background: var(--mint)}
+.comparison {display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #45606e; margin-top: auto; padding-top: 1.2rem; gap: 1rem}
+.comparison b {color: var(--mint); font-size: 1.15rem}
+.comparison>div:first-child b {color: var(--coral)}
+.footnote {font-size: .93rem; margin: 1.1rem 0}
+.method-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 1rem}
+.article p, .article ol {margin: .85rem 0 0}
+.article li+li {margin-top: .35rem}
+.article ol {padding-left: 1.3rem}
+.article .equation {padding: .9rem; border-radius: .5rem; background: #dfefe7; color: var(--ink); font: 1.18rem Georgia,serif}
+.evaluation {margin-top: 1rem}
+.evaluation a {display: inline-block; margin-top: .85rem}
+footer {border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: 1.2rem 0 2.4rem; color: var(--soft); font-size: .9rem}
+.divider {padding: 0 .3rem; color: #7e938d}
+@media (max-width: 760px) {
+  .workbench,.method-grid {grid-template-columns: 1fr}
+  .bar {gap: 1rem}
+  .scope-head {padding-inline: 1.1rem}
+  .readouts {padding-inline: 1rem}
+  .readouts span {min-height: 2.65em}
+  .plot svg {height: 14.5rem}
+  .comparison {margin-top: 1rem}
+}
+@media (max-width: 520px) {
+  .bar {display: grid; grid-template-columns: 1fr auto; gap: .15rem; padding-top: .65rem}
+  .git {grid-column: 2; grid-row: 1}
+  nav {grid-column: 1/-1; grid-row: 2; gap: 1.35rem}
+  nav a {padding: .55rem 0 .4rem}
+  .bar, main, footer {width: 92%}
+  main {padding-top: 1.7rem}
+  .intro {margin-bottom: 1.1rem}
+  .selects {grid-template-columns: 1fr}
+  .readouts small {font-size: .76rem}
+  .legend {font-size: .83rem}
+  .scope-head {gap: .5rem}
+  .tablewrap th,.tablewrap td {padding-inline: .35rem}
+}

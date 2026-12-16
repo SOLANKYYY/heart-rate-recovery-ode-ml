@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f6">
+  <meta name="description" content="Explore a two-phase heart-rate simulation and inspect the decisions of a classifier trained on synthetic records. A project by Om Solanki.">
+  <title>Heart Rate Recovery · Om Solanki</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="bar">
+      <a class="brand" href="#recovery" aria-label="Heart Rate Recovery home">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 44 36"><path d="M1 21h9l6-13 7 21 6-14 4 6h10"/></svg></span>
+        Heart Rate Recovery<span class="brand-period">.</span>
+      </a>
+      <nav aria-label="Experiments">
+        <a href="#recovery" aria-current="page">Recovery</a>
+        <a href="#classifier">Classifier</a>
+        <a href="#method">Method</a>
+      </nav>
+      <a class="git" href="https://github.com/SOLANKYYY/heart-rate-recovery-ode-ml">GitHub</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="recovery" class="experiment" aria-labelledby="recovery-title">
+      <div class="intro"><h1 id="recovery-title">Heart rate <em>in motion.</em></h1><p>Set a workload, then watch a simulated heart rate climb during activity and settle during recovery.</p></div>
+      <div class="workbench">
+        <section class="scope" aria-labelledby="trace-title">
+          <div class="scope-head"><h2 id="trace-title">Heart-rate trace</h2><div class="legend"><span>Activity</span><span>Recovery</span></div></div>
+          <div class="plot" id="plot"></div>
+          <div class="readouts">
+            <div><span>Peak</span><strong id="peak">—</strong><small>bpm</small></div>
+            <div><span>After 1 min of recovery</span><strong id="one">—</strong><small>bpm</small></div>
+            <div><span>End of recovery</span><strong id="end">—</strong><small>bpm</small></div>
+          </div>
+        </section>
+        <section class="panel controls" aria-labelledby="controls-title">
+          <div class="panel-head"><h2 id="controls-title">Simulation controls</h2><button id="reset" type="button" class="text-btn">Reset</button></div>
+          <div class="presets" role="group" aria-label="Workload presets">
+            <button data-preset="light" aria-pressed="false">Light</button>
+            <button data-preset="steady" aria-pressed="true">Steady</button>
+            <button data-preset="hard" aria-pressed="false">Hard</button>
+          </div>
+          <label class="slider" for="base">Resting rate <output id="base-out" for="base"></output><input id="base" type="range" min="50" max="95" step="1" value="68"></label>
+          <label class="slider" for="target">Activity target <output id="target-out" for="target"></output><input id="target" type="range" min="105" max="185" step="1" value="148"></label>
+          <label class="slider" for="duration">Time in activity <output id="duration-out" for="duration"></output><input id="duration" type="range" min="2" max="12" step="1" value="5"></label>
+          <label class="slider" for="rate">Recovery rate <output id="rate-out" for="rate"></output><input id="rate" type="range" min="0.10" max="1" step="0.05" value="0.45"></label>
+          <p class="tip">A higher recovery rate brings the trace back to its resting level sooner.</p>
+        </section>
+      </div>
+      <details class="panel sheet"><summary>Minute-by-minute values</summary><div class="tablewrap"><table><thead><tr><th scope="col">Minute</th><th scope="col">Phase</th><th scope="col">Heart rate (bpm)</th></tr></thead><tbody id="trace-rows"></tbody></table></div></details>
+    </section>
+    <section id="classifier" class="experiment" hidden aria-labelledby="class-title">
+      <div class="intro"><h1 id="class-title">Inside the <em>classifier.</em></h1><p>Choose a held-out synthetic record. Compare its assigned rule with the logistic regression model’s scores.</p></div>
+      <p id="model-status" role="status">Loading the saved experiment…</p>
+      <div id="class-work" class="workbench class-grid" hidden>
+        <section class="panel case-panel"><div class="panel-head"><h2>Synthetic record</h2><span class="record-id" id="case-id"></span></div>
+          <div class="selects"><label for="filter">Show records<select id="filter"><option value="all">All records</option><option value="agree">Matching predictions</option><option value="differ">Different predictions</option></select></label><label for="pick">Select record<select id="pick"></select></label></div>
+          <dl class="values" id="features"></dl>
+          <div class="pager"><button id="prev" type="button">Previous</button><span id="case-num"></span><button id="next" type="button">Next</button></div>
+        </section>
+        <section class="scope score-panel"><div class="scope-head"><h2>Class scores</h2></div><div id="scores"></div><div class="comparison" aria-live="polite"><div><span>Dataset rule</span><b id="truth"></b></div><div><span>Model choice</span><b id="pred"></b></div></div></section>
+      </div>
+      <p class="footnote">The four labels come from rules in a synthetic data generator. These scores describe those labels and have no clinical interpretation.</p>
+    </section>
+    <section id="method" class="experiment" hidden aria-labelledby="method-title">
+      <div class="intro"><h1 id="method-title">Behind the <em>models.</em></h1><p>The curve and the classifier are two separate experiments. Each answers a different question.</p></div>
+      <div class="method-grid">
+        <article class="panel article"><h2>How the curve is drawn</h2><p>The simulation starts at the resting rate. During activity it approaches the chosen target. During the next ten minutes it approaches the resting rate again.</p><p class="equation">H(t) = T + (H₀ − T)e<sup>−kt</sup></p><p>Each phase uses its own target T, rate k and initial value H₀. The starting value for recovery is the final value from activity. The activity rate is fixed at 0.55 per minute.</p><p>The Python script uses its activity value as both rate and target. This companion implements the two-phase equation described in the project documentation.</p></article>
+        <article class="panel article"><h2>How the labels are assigned</h2><p>The original Python generator makes 1,000 records. It applies these rules in order. The first match supplies the training label.</p><ol class="rules"><li><b>Pulse + BMI</b> · Pulse above 90 and BMI above 30.</li><li><b>Pressure</b> · Systolic pressure above 140.</li><li><b>BMI + sleep</b> · BMI above 30 and sleep below 6 hours.</li><li><b>Default</b> · All remaining records.</li></ol><p>The classifier uses six static features. The simulated time series does not enter training.</p></article>
+      </div>
+      <section class="panel article evaluation"><h2>Held-out results</h2><p id="evaluation-status" role="status">Loading the saved evaluation…</p><div class="tablewrap" id="matrix"></div><p>NumPy seed 42 fixes the generated data. A separate 80/20 split uses random state 42. The scaler and logistic regression fit only the training partition.</p><a href="model.json">Download the fitted model and 200 synthetic cases</a></section>
+    </section>
+    <noscript><p>This interactive lab needs JavaScript. The GitHub repository contains the original Python experiment and its documentation.</p></noscript>
+  </main>
+  <footer><span><b>Heart Rate Recovery</b> <span class="divider">/</span> Om Solanki</span><span>Educational modelling with synthetic data</span></footer>
+</body>
+</html>
