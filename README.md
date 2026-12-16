@@ -2,7 +2,7 @@
 
 Explore a two-phase heart-rate simulation and a logistic regression classifier trained on synthetic records. The public web interface lets you change the simulation settings and inspect individual classifier decisions. The Python script and notebook contain the original coursework.
 
-**[Open Pulse Lab](https://solankyyy-pulse-lab.vercel.app/)** · [Explore the classifier](https://solankyyy-pulse-lab.vercel.app/#classifier) · [Read the method and results](https://solankyyy-pulse-lab.vercel.app/#method)
+**[Open Heart Rate Recovery](https://solankyyy-pulse-lab.vercel.app/)** · [Explore the classifier](https://solankyyy-pulse-lab.vercel.app/#classifier) · [Read the method and results](https://solankyyy-pulse-lab.vercel.app/#method)
 
 ## Try the two experiments
 
@@ -17,7 +17,7 @@ Explore a two-phase heart-rate simulation and a logistic regression classifier t
 
 **Classification.** The Python generator creates six features per record, including age, BMI, pulse, activity level, hours of sleep and systolic blood pressure. Labels come from ordered rules on pulse and BMI, pressure, and BMI and sleep, with a default class for all remaining rows. The classifier trains on those six static features. The simulated heart-rate curve is computed separately.
 
-The generator produces labels 0–3. The CLI includes five disease display names, and its names for labels 2 and 3 disagree with the comments in the generator. Pulse Lab uses the generating rule names so the display can be checked against [the source](main.py). This is an educational experiment with synthetic labels and no clinical validation.
+The generator produces labels 0–3. The CLI includes five disease display names, and its names for labels 2 and 3 disagree with the comments in the generator. The classifier uses the generating rule names so the display can be checked against [the source](main.py). This is an educational experiment with synthetic labels and no clinical validation.
 
 ## Results from the published run
 
